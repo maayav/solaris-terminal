@@ -1,0 +1,370 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Solaris Terminal Design System */
+
+@layer base {
+  :root {
+    /* Core void palette */
+    --void-black: 220 20% 2%;
+    --void-deep: 220 15% 4%;
+    --void-surface: 215 28% 9%;
+    
+    /* Text hierarchy */
+    --text-primary: 214 32% 91%;
+    --text-secondary: 215 20% 65%;
+    --text-muted: 215 15% 45%;
+    
+    /* Accent colors - HSL for Tailwind */
+    --cyan-glow: 189 94% 43%;
+    --cyan-dim: 189 70% 35%;
+    --crimson-glow: 350 90% 60%;
+    --crimson-dim: 350 70% 45%;
+    
+    /* Glass surfaces */
+    --glass-bg: 215 28% 7%;
+    --glass-border: 0 0% 100%;
+    
+    /* Semantic tokens */
+    --background: var(--void-black);
+    --foreground: var(--text-primary);
+    
+    --card: var(--void-surface);
+    --card-foreground: var(--text-primary);
+    
+    --popover: var(--void-deep);
+    --popover-foreground: var(--text-primary);
+    
+    --primary: var(--cyan-glow);
+    --primary-foreground: var(--void-black);
+    
+    --secondary: var(--void-surface);
+    --secondary-foreground: var(--text-primary);
+    
+    --muted: var(--void-deep);
+    --muted-foreground: var(--text-secondary);
+    
+    --accent: var(--cyan-glow);
+    --accent-foreground: var(--void-black);
+    
+    --destructive: var(--crimson-glow);
+    --destructive-foreground: var(--text-primary);
+    
+    --border: 215 20% 15%;
+    --input: 215 20% 12%;
+    --ring: var(--cyan-glow);
+    
+    --radius: 0.5rem;
+    
+    /* Animation timing */
+    --ease-out-expo: cubic-bezier(0.19, 1, 0.22, 1);
+    --duration-smooth: 700ms;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  html {
+    font-family: 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  body {
+    @apply bg-background text-foreground;
+    background-color: hsl(var(--void-black));
+    overflow: hidden;
+  }
+}
+
+/* Typography utilities */
+@layer utilities {
+  .font-mono-data {
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.02em;
+  }
+  
+  .font-label {
+    font-family: 'Inter', sans-serif;
+    letter-spacing: -0.01em;
+  }
+  
+  .text-glow-cyan {
+    text-shadow: 0 0 20px hsl(var(--cyan-glow) / 0.5),
+                 0 0 40px hsl(var(--cyan-glow) / 0.3);
+  }
+  
+  .text-glow-crimson {
+    text-shadow: 0 0 20px hsl(var(--crimson-glow) / 0.5),
+                 0 0 40px hsl(var(--crimson-glow) / 0.3);
+  }
+}
+
+/* Glassmorphic HUD panels */
+@layer components {
+  .glass-panel {
+    background: rgba(13, 17, 23, 0.6);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: var(--radius);
+  }
+  
+  .glass-panel-subtle {
+    background: rgba(13, 17, 23, 0.4);
+    backdrop-filter: blur(12px) saturate(150%);
+    -webkit-backdrop-filter: blur(12px) saturate(150%);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: var(--radius);
+  }
+}
+
+/* Map container styles */
+.map-container {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.map-container .leaflet-container {
+  width: 100%;
+  height: 100%;
+  background: #050505;
+  filter: contrast(1.2) brightness(1.1);
+}
+
+/* Vignette overlay */
+.vignette-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+  box-shadow: inset 0 0 150px rgba(0, 0, 0, 0.9);
+}
+
+/* Hide Leaflet attribution for cleaner look */
+.leaflet-control-attribution {
+  display: none !important;
+}
+
+.leaflet-control-zoom {
+  display: none !important;
+}
+
+/* Bioluminescent marker styles */
+.marker-beacon {
+  position: relative;
+  border: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+
+.marker-beacon-cyan {
+  width: 40px;
+  height: 40px;
+  background: radial-gradient(circle, #06b6d4 0%, rgba(6, 182, 212, 0.5) 30%, rgba(6, 182, 212, 0) 70%);
+  border-radius: 50%;
+  animation: breathe-cyan 3s ease-in-out infinite;
+}
+
+.marker-beacon-crimson {
+  width: 40px;
+  height: 40px;
+  background: radial-gradient(circle, #f43f5e 0%, rgba(244, 63, 94, 0.5) 30%, rgba(244, 63, 94, 0) 70%);
+  border-radius: 50%;
+  animation: breathe-crimson 3s ease-in-out infinite;
+}
+
+/* Particle cloud sparkles */
+.particle-cloud {
+  position: relative;
+  width: 60px;
+  height: 60px;
+}
+
+.sparkle {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  animation: shimmer 2s ease-in-out infinite, float 4s ease-in-out infinite;
+}
+
+.sparkle-cyan {
+  background: #06b6d4;
+  box-shadow: 0 0 4px #06b6d4;
+}
+
+.sparkle-crimson {
+  background: #f43f5e;
+  box-shadow: 0 0 4px #f43f5e;
+}
+
+/* Marker animations */
+@keyframes breathe-cyan {
+  0%, 100% {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+}
+
+@keyframes breathe-crimson {
+  0%, 100% {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+}
+
+@keyframes shimmer {
+  0%, 100% {
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(2px, -2px);
+  }
+  50% {
+    transform: translate(-1px, 1px);
+  }
+  75% {
+    transform: translate(1px, 2px);
+  }
+}
+
+/* Beacon to particle transition */
+.beacon-dissolve {
+  transition: opacity 400ms var(--ease-out-expo), 
+              transform 400ms var(--ease-out-expo);
+}
+
+.beacon-dissolve.hidden {
+  opacity: 0;
+  transform: scale(0.5);
+}
+
+.particle-appear {
+  transition: opacity 400ms var(--ease-out-expo) 100ms,
+              transform 400ms var(--ease-out-expo) 100ms;
+}
+
+.particle-appear.hidden {
+  opacity: 0;
+  transform: scale(0.3);
+}
+
+/* HUD micro-interactions */
+.hud-interactive {
+  transition: transform 200ms ease-out, box-shadow 200ms ease-out;
+}
+
+.hud-interactive:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 20px rgba(6, 182, 212, 0.3);
+}
+
+/* Staggered fade-up animation */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 700ms var(--ease-out-expo) forwards;
+  opacity: 0;
+}
+
+.animate-delay-100 { animation-delay: 100ms; }
+.animate-delay-200 { animation-delay: 200ms; }
+.animate-delay-300 { animation-delay: 300ms; }
+.animate-delay-400 { animation-delay: 400ms; }
+.animate-delay-500 { animation-delay: 500ms; }
+
+/* Scan line effect */
+@keyframes scan-line {
+  0% {
+    top: -5%;
+  }
+  100% {
+    top: 105%;
+  }
+}
+
+.scan-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    hsl(var(--cyan-glow) / 0.3) 50%, 
+    transparent 100%);
+  animation: scan-line 8s linear infinite;
+  pointer-events: none;
+}
+
+/* Data pulse animation */
+@keyframes data-pulse {
+  0%, 100% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.data-pulse {
+  animation: data-pulse 2s ease-in-out infinite;
+}
+
+/* Corner accents for panels */
+.corner-accent::before,
+.corner-accent::after {
+  content: '';
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border-color: hsl(var(--cyan-glow) / 0.4);
+  pointer-events: none;
+}
+
+.corner-accent::before {
+  top: -1px;
+  left: -1px;
+  border-top: 1px solid;
+  border-left: 1px solid;
+}
+
+.corner-accent::after {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 1px solid;
+  border-right: 1px solid;
+}

@@ -1,0 +1,61 @@
+# ===========================================
+# Solaris Terminal .gitignore
+# ===========================================
+
+# ---- Environment & Secrets ----
+.env
+.env.*
+!.env.example
+config/credentials/*
+!config/credentials/.gitkeep
+config/environments/.env.*
+!config/environments/.env.example
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+env/
+.eggs/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ---- Node/Frontend ----
+node_modules/
+.next/
+.nuxt/
+.output/
+.cache/
+*.log
+
+# ---- IDE ----
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+
+# ---- Docker ----
+*.log
+docker-compose.override.yml
+
+# ---- Data ----
+data/raw/*
+data/processed/*
+data/backups/*
+!data/*/.gitkeep
+
+# ---- Terraform ----
+*.tfstate
+*.tfstate.*
+.terraform/
+*.tfvars
+!*.tfvars.example

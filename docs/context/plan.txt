@@ -1,0 +1,226 @@
+Here’s a concise but detailed PRD for the Solaris Terminal MVP aligned with your “zero-cost foundation” phase. [ppl-ai-file-upload.s3.amazonaws](https://ppl-ai-file-upload.s3.amazonaws.com/web/direct-files/attachments/74539847/d3ff7dd9-e8cb-4b18-a6af-1d6e416faf2e/Solaris-Terminal_-Architectural-Benchmarking-and-Strategic-Roadmap-1.docx)
+
+***
+
+## 1. Product overview
+
+Solaris Terminal is a **proactive event intelligence surface** that fuses global news (GDELT), geospatial context, and market data into a single map-first interface. [ppl-ai-file-upload.s3.amazonaws](https://ppl-ai-file-upload.s3.amazonaws.com/web/direct-files/attachments/74539847/d3ff7dd9-e8cb-4b18-a6af-1d6e416faf2e/Solaris-Terminal_-Architectural-Benchmarking-and-Strategic-Roadmap-1.docx)
+
+The **MVP** delivers a narrow slice of this vision: a 2D map showing recent high-impact geopolitical events, with basic stock and macro context attached, powered entirely by free-tier infrastructure.
+
+***
+
+## 2. Goals and non-goals
+
+### 2.1 Goals (MVP)
+
+- Let an analyst **see recent high-intensity global events on a map**, filtered by time and region. [ppl-ai-file-upload.s3.amazonaws](https://ppl-ai-file-upload.s3.amazonaws.com/web/direct-files/attachments/74539847/d3ff7dd9-e8cb-4b18-a6af-1d6e416faf2e/Solaris-Terminal_-Architectural-Benchmarking-and-Strategic-Roadmap-1.docx)
+- Provide **quick drill-down into each event**: actors, severity (Goldstein scale, mentions), sentiment (AvgTone), and original source URL. [ppl-ai-file-upload.s3.amazonaws](https://ppl-ai-file-upload.s3.amazonaws.com/web/direct-files/attachments/74539847/d3ff7dd9-e8cb-4b18-a6af-1d6e416faf2e/Solaris-Terminal_-Architectural-Benchmarking-and-Strategic-Roadmap-1.docx)
+- Surface **basic market context**: a small set of relevant tickers with current quote and recent price history via Finnhub + Alpha Vantage. [ppl-ai-file-upload.s3.amazonaws](https://ppl-ai-file-upload.s3.amazonaws.com/web/direct-files/attachments/74539847/d3ff7dd9-e8cb-4b18-a6af-1d6e416faf2e/Solaris-Terminal_-Architectural-Benchmarking-and-Strategic-Roadmap-1.docx)
+- Add **basic macro context**: a handful of FRED series (e.g., GDP, unemployment, a risk proxy) as a separate panel, not tightly coupled yet. [ppl-ai-file-upload.s3.amazonaws](https://ppl-ai-file-upload.s3.amazonaws.com/web/direct-files/attachments/74539847/d3ff7dd9-e8cb-4b18-a6af-1d6e416faf2e/Solaris-Terminal_-Architectural-Benchmarking-and-Strategic-Roadmap-1.docx)
+- Run **entirely on zero-cost / free tiers**: BigQuery Sandbox + Leaflet/OSM + Finnhub/Alpha Vantage/FRED free tiers; total infra cost target: 0–50 USD/month. [ppl-ai-file-upload.s3.amazonaws](https://ppl-ai-file-upload.s3.amazonaws.com/web/direct-files/attachments/74539847/d3ff7dd9-e8cb-4b18-a6af-1d6e416faf2e/Solaris-Terminal_-Architectural-Benchmarking-and-Strategic-Roadmap-1.docx)
+
+### 2.2 Non-goals (explicitly excluded from MVP)
+
+These belong to later phases in your roadmap. [ppl-ai-file-upload.s3.amazonaws](https://ppl-ai-file-upload.s3.amazonaws.com/web/direct-files/attachments/74539847/d3ff7dd9-e8cb-4b18-a6af-1d6e416faf2e/Solaris-Terminal_-Architectural-Benchmarking-and-Strategic-Roadmap-1.docx)
+
+- Multi-agent “hive” orchestration, autonomous agents, or trade execution.  
+- 3D or 4D visualization (Cesium, Maplibre, or digital twin views).  
+- Full entity-linking with Diffbot or similar; only manual/lightweight mapping of events to tickers.  
+- User accounts, RBAC, or enterprise governance; MVP is effectively single-tenant.  
+- Complex alerting workflows; only simple high-intensity/geofence alerts are considered stretch.
+
+***
+
+## 3. Target users and primary use cases
+
+### 3.1 Target users
+
+- **Power user / founder / analyst**: You and close collaborators, using it to validate the core experience and refine the venture narrative.  
+- **Early adopter PMs / analysts** (later): Market-facing users who care about geopolitical risk around assets, but this is post-MVP.
+
+### 3.2 Primary use cases (MVP)
+
+1. **Event situational awareness**  
+   - “Show me all major negative events (Goldstein \< -5) worldwide in the last 24–72 hours, on a map, so I can visually scan hotspots.” [ppl-ai-file-upload.s3.amazonaws](https://ppl-ai-file-upload.s3.amazonaws.com/web/direct-files/attachments/74539847/d3ff7dd9-e8cb-4b18-a6af-1d6e416faf2e/Solaris-Terminal_-Architectural-Benchmarking-and-Strategic-Roadmap-1.docx)
+
+2. **Event drill-down**  
+   - “For a given event, tell me who is involved, where it is, how severe it is, how often it’s mentioned, and link me to the source article.” [ppl-ai-file-upload.s3.amazonaws](https://ppl-ai-file-upload.s3.amazonaws.com/web/direct-files/attachments/74539847/d3ff7dd9-e8cb-4b18-a6af-1d6e416faf2e/Solaris-Terminal_-Architectural-Benchmarking-and-Strategic-Roadmap-1.docx)
+
+3. **Market context check**  
+   - “Given this event, show me a small set of affected tickers and their recent price action to sense whether the market is reacting.” [ppl-ai-file-upload.s3.amazonaws](https://ppl-ai-file-upload.s3.amazonaws.com/web/direct-files/attachments/74539847/d3ff7dd9-e8cb-4b18-a6af-1d6e416faf2e/Solaris-Terminal_-Architectural-Benchmarking-and-Strategic-Roadmap-1.docx)
+
+4. **Macro backdrop glance**  
+   - “Alongside events, show me a tiny panel of key macro indicators so I can interpret events against growth/risk conditions.” [ppl-ai-file-upload.s3.amazonaws](https://ppl-ai-file-upload.s3.amazonaws.com/web/direct-files/attachments/74539847/d3ff7dd9-e8cb-4b18-a6af-1d6e416faf2e/Solaris-Terminal_-Architectural-Benchmarking-and-Strategic-Roadmap-1.docx)
+
+***
+
+## 4. Scope and features
+
+### 4.1 Map & event exploration (frontend)
+
+**Must-have features:**
+
+- 2D interactive **world map (Leaflet + OSM tiles)** with pan/zoom. [ppl-ai-file-upload.s3.amazonaws](https://ppl-ai-file-upload.s3.amazonaws.com/web/direct-files/attachments/74539847/d3ff7dd9-e8cb-4b18-a6af-1d6e416faf2e/Solaris-Terminal_-Architectural-Benchmarking-and-Strategic-Roadmap-1.docx)
+- **Clustered markers** for events to handle dense regions (e.g., protests in a single country).  
+- **Color- and size-encoding** for events:  
+  - Color by Goldstein scale bucket (e.g., severe negative, moderate negative, neutral/positive).  
+  - Size by `NumMentions` (visibility).  
+- **Time filter**: switch between last 24h / 3d / 7d.  
+- **Region filter**: either bounding box (viewport) or simple region presets (e.g., Global, EMEA, APAC).  
+- **Event detail panel** (drawer or modal) containing:  
+  - Date, actors, event type (CAMEO code + human-friendly label), Goldstein, AvgTone, mentions.  
+  - Map location name + lat/lon.  
+  - Source URL link.  
+
+**Nice-to-have (stretch) within MVP:**
+
+- Minimal legend explaining color/size encodings.  
+- Basic search by country or keyword (applied on cached events).
+
+### 4.2 Event-to-market context (frontend + backend)
+
+**Must-have:**
+
+- In an event’s detail panel, show:  
+  - A small list of **“related tickers”** computed via:  
+    - Simple rules mapping Actor names / country / sector to curated tickers (hard-coded JSON or config table in DB).  
+  - For each related ticker:  
+    - Current price + daily change % (Finnhub).  
+    - Simple sparkline of last N days of closing prices (Alpha Vantage).  
+
+No complex correlation math yet—only a **visual juxtaposition** of event and price action.
+
+### 4.3 Macro context (frontend + backend)
+
+**Must-have:**
+
+- A compact “Macro Context” widget accessible from the main screen, listing:  
+  - 3–5 FRED series, e.g.:  
+    - Real GDP growth proxy.  
+    - Unemployment rate.  
+    - A global risk index or similar series where available.  
+  - For each: last value, previous value, and trend arrow or sparkline.  
+
+**Behavior:**
+
+- This panel doesn’t need to be tightly bound to specific events; it is a **global backdrop** to what the map shows. [ppl-ai-file-upload.s3.amazonaws](https://ppl-ai-file-upload.s3.amazonaws.com/web/direct-files/attachments/74539847/d3ff7dd9-e8cb-4b18-a6af-1d6e416faf2e/Solaris-Terminal_-Architectural-Benchmarking-and-Strategic-Roadmap-1.docx)
+
+***
+
+## 5. System architecture (MVP slice)
+
+### 5.1 Frontend
+
+- **Stack**: React + React-Leaflet + OSM tiles.  
+- **Responsibilities**:  
+  - Map rendering and basic UI state (filters, currently selected event).  
+  - Simple client-side caching of recent responses (e.g. don’t re-fetch the same event list every few seconds).  
+  - Talking only to the internal API (`/api/events`, `/api/stocks`, `/api/macro`). [ppl-ai-file-upload.s3.amazonaws](https://ppl-ai-file-upload.s3.amazonaws.com/web/direct-files/attachments/74539847/d3ff7dd9-e8cb-4b18-a6af-1d6e416faf2e/Solaris-Terminal_-Architectural-Benchmarking-and-Strategic-Roadmap-1.docx)
+
+### 5.2 Backend
+
+- **Stack**: FastAPI (or equivalent) with Python.  
+- **Responsibilities**:  
+  - Query GDELT via BigQuery using the service account; normalize and enrich events.  
+  - Call Finnhub, Alpha Vantage, and FRED; own all rate-limiting and caching decisions. [ppl-ai-file-upload.s3.amazonaws](https://ppl-ai-file-upload.s3.amazonaws.com/web/direct-files/attachments/74539847/d3ff7dd9-e8cb-4b18-a6af-1d6e416faf2e/Solaris-Terminal_-Architectural-Benchmarking-and-Strategic-Roadmap-1.docx)
+  - Expose clean endpoints that match the UI’s data contracts.  
+
+Key backend services:
+
+- **Event service**  
+  - Functions to fetch high-intensity events from GDELT for a given time window and optional region.  
+  - Optional periodic job to sync recent events into Postgres to avoid repeated big queries.  
+
+- **Market data service**  
+  - Functions to fetch and cache current quotes (Finnhub) and time series (Alpha Vantage) by ticker.  
+
+- **Macro service**  
+  - Functions to fetch and cache selected FRED series.  
+
+### 5.3 Data storage
+
+- **Postgres/Supabase** as the core store for:  
+  - Cached GDELT events (recent N days).  
+  - Cached stock candles/quotes.  
+  - Stored FRED series.  
+- Use PostGIS for spatial indexing to support later “events near asset/geofence” queries, even if MVP only lightly uses it. [ppl-ai-file-upload.s3.amazonaws](https://ppl-ai-file-upload.s3.amazonaws.com/web/direct-files/attachments/74539847/d3ff7dd9-e8cb-4b18-a6af-1d6e416faf2e/Solaris-Terminal_-Architectural-Benchmarking-and-Strategic-Roadmap-1.docx)
+
+***
+
+## 6. Data sources and integrations
+
+### 6.1 GDELT (via BigQuery Sandbox)
+
+- Use the public dataset `gdelt-bq.gdeltv2.events` as the **primary news/events source**. [ppl-ai-file-upload.s3.amazonaws](https://ppl-ai-file-upload.s3.amazonaws.com/web/direct-files/attachments/74539847/d3ff7dd9-e8cb-4b18-a6af-1d6e416faf2e/Solaris-Terminal_-Architectural-Benchmarking-and-Strategic-Roadmap-1.docx)
+- Filter pattern:  
+  - Mandatory date filter (`SQLDATE >= ...`).  
+  - Goldstein threshold (e.g., \< -5 for “high-intensity” events).  
+  - Non-null `Actor1Geo_Lat/Long`.  
+- Fields to standardize in the MVP data model: `GLOBALEVENTID`, `SQLDATE`, `Actor1Name`, `Actor2Name`, `EventCode`, `GoldsteinScale`, `NumMentions`, `AvgTone`, `Actor1Geo_Lat/Long`, `Actor1Geo_FullName`, `SOURCEURL`. [ppl-ai-file-upload.s3.amazonaws](https://ppl-ai-file-upload.s3.amazonaws.com/web/direct-files/attachments/74539847/d3ff7dd9-e8cb-4b18-a6af-1d6e416faf2e/Solaris-Terminal_-Architectural-Benchmarking-and-Strategic-Roadmap-1.docx)
+
+### 6.2 Finnhub
+
+- Use for **real-time quotes** and possibly basic metadata.  
+- Respect the free tier (60 calls/minute) by caching results per ticker for a short time window (e.g., 1–5 minutes). [ppl-ai-file-upload.s3.amazonaws](https://ppl-ai-file-upload.s3.amazonaws.com/web/direct-files/attachments/74539847/d3ff7dd9-e8cb-4b18-a6af-1d6e416faf2e/Solaris-Terminal_-Architectural-Benchmarking-and-Strategic-Roadmap-1.docx)
+
+### 6.3 Alpha Vantage
+
+- Use for **historical OHLC candles** for a small set of tickers.  
+- Respect the free-tier rate limits by:  
+  - Pre-selecting a small universe of tickers in MVP.  
+  - Fetching once per day per ticker for daily candles, once per session for intraday as needed. [ppl-ai-file-upload.s3.amazonaws](https://ppl-ai-file-upload.s3.amazonaws.com/web/direct-files/attachments/74539847/d3ff7dd9-e8cb-4b18-a6af-1d6e416faf2e/Solaris-Terminal_-Architectural-Benchmarking-and-Strategic-Roadmap-1.docx)
+
+### 6.4 FRED
+
+- Use to fetch a tiny curated list of macro indicators; store and refresh once per day.  
+- No user-driven search or dynamic FRED browsing in MVP. [ppl-ai-file-upload.s3.amazonaws](https://ppl-ai-file-upload.s3.amazonaws.com/web/direct-files/attachments/74539847/d3ff7dd9-e8cb-4b18-a6af-1d6e416faf2e/Solaris-Terminal_-Architectural-Benchmarking-and-Strategic-Roadmap-1.docx)
+
+***
+
+## 7. UX requirements
+
+- **Simple single-screen experience**:  
+  - Full-screen map.  
+  - Left or right side drawer for event details.  
+  - Top bar or collapsible panel for time/region filters.  
+  - Small macro panel either in a corner or as a slide-over.  
+- **Performance**:  
+  - Map remains responsive with at least 1–2k events visible when clustered.  
+- **Clarity**:  
+  - Clear indication of event severity (color) and recency (time filter).  
+  - Link-out to source article is prominent and obvious.  
+
+Accessibility, responsive layouts, and cross-browser quirks are important but secondary; MVP can assume desktop Chrome first.
+
+***
+
+## 8. Non-functional requirements
+
+- **Cost**:  
+  - Stay within BigQuery free 1TB scan/month and other free tiers; no paid Polygon, Mapbox, or premium feeds in MVP. [ppl-ai-file-upload.s3.amazonaws](https://ppl-ai-file-upload.s3.amazonaws.com/web/direct-files/attachments/74539847/d3ff7dd9-e8cb-4b18-a6af-1d6e416faf2e/Solaris-Terminal_-Architectural-Benchmarking-and-Strategic-Roadmap-1.docx)
+- **Security**:  
+  - API keys and service account JSON must never be exposed to frontend or committed to version control.  
+- **Reliability**:  
+  - Reasonable degradation: if a provider (e.g., Finnhub) is unavailable, the rest of the app should still function, with visible “data temporarily unavailable” messaging.  
+- **Maintainability**:  
+  - Clear separation between providers (GDELT, Finnhub, Alpha Vantage, FRED), so you can swap or extend later (e.g., add Polygon.io or Dataminr in institutional phase). [ppl-ai-file-upload.s3.amazonaws](https://ppl-ai-file-upload.s3.amazonaws.com/web/direct-files/attachments/74539847/d3ff7dd9-e8cb-4b18-a6af-1d6e416faf2e/Solaris-Terminal_-Architectural-Benchmarking-and-Strategic-Roadmap-1.docx)
+
+***
+
+## 9. Phasing and milestones (for this MVP only)
+
+This PRD is strictly about Phase 1 (“Zero-Cost Foundation”, ~Months 1–3). [ppl-ai-file-upload.s3.amazonaws](https://ppl-ai-file-upload.s3.amazonaws.com/web/direct-files/attachments/74539847/d3ff7dd9-e8cb-4b18-a6af-1d6e416faf2e/Solaris-Terminal_-Architectural-Benchmarking-and-Strategic-Roadmap-1.docx)
+
+- **Milestone 1: Data backbone**  
+  - BigQuery → normalized events in code.  
+  - Basic Postgres schema for events and caching.  
+- **Milestone 2: Internal APIs**  
+  - `/events` ready: returns data suitable for map plotting.  
+  - `/stocks` and `/macro` wired to real providers, with minimal caching.  
+- **Milestone 3: Usable frontend**  
+  - Map with clustered events, filters, and detail drawer working end-to-end.  
+  - Stock and macro panels attached to event view.  
+- **Milestone 4: Polishing pass**  
+  - Basic loading/error states, simple legends, and a short “how to read this map” note.  
+
